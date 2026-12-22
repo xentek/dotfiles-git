@@ -1,0 +1,16 @@
+[user]
+  name = Eric Marden
+  email = eric@sparepartslabs.com
+  signingkey = 3B97C08FF7336AFE714418B8619BEF2B30F20803
+
+[gpg]
+  format = openpgp
+  program = gpg
+
+[commit]
+  gpgsign = true
+
+[tag]
+  gpgSign = true
+[outcomes]
+	attestKey = /home/xentek/.ssh/eric_sparepartslabs.pub

@@ -1,7 +1,6 @@
 [alias]
   cpr = pull-request
   sp = smart-pull
-  commit = ci
   ci = commit
   co = checkout
   st = status
@@ -13,7 +12,7 @@
   staged = diff --cached
   unstaged = diff
   current-branch = !git symbolic-ref -q HEAD | sed -e 's|^refs/heads/||'
-  tag = tag -as
+  t = tag -as
 
 [apply]
   whitespace = warn
@@ -34,19 +33,24 @@
   default = current
 
 [core]
-  excludesfile = /home/xentek/.gitignore
+	excludesfile = /home/xentek/.gitignore
   editor = vim
   whitespace = trailing-space,space-before-tab
   trustctime = false
 
 [credential]
-  credentialStore = secretservice
+	credentialStore = gpg
   helper = git-credential-manager
 	helper = 
 	helper = /usr/local/bin/git-credential-manager
 
 [credential "https://dev.azure.com"]
   useHttpPath = true
+
+[credential "https://git-codecommit.us-east-1.amazonaws.com"]
+    helper =
+    helper = !aws --profile sparepartslabs-admin codecommit credential-helper $@
+    useHttpPath = true
 
 [gpg]
   program = gpg
@@ -70,3 +74,13 @@
 
 [credential "https://github.com"]
   username = xentek
+
+[credential "https://git-codecommit.us-east-1.amazonaws.com"]
+  provider = generic
+
+[includeIf "gitdir:~/code/outcomeci/"]
+  path = ~/.gitconfig-outcomecpu
+
+[hook "xensh-signoff"]
+	command = xen.sh signoff
+	event = commit-msg
